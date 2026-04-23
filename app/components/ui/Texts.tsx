@@ -1,6 +1,6 @@
 import { TextHTMLProps, TextProps } from "@/app/types/common/components"
 import parse from 'html-react-parser';
-const textClass = "text-slate-800 group-hover:text-brandColor";
+const textClass = "text-primary group-hover:text-brandColor transition-colors";
 const textClassLight = "text-slate-600";
 
 const RegularText = ({className = "", children}:TextProps) => {
@@ -30,7 +30,7 @@ const SmallText = ({className = "", children}:TextProps) => {
 
 const RegularTextHTML = ({text, className = ""}:TextHTMLProps) => {
     return(
-        <div className={`${textClass} font-gentiumPlus text-justify ${className}`}>
+        <div className={`${textClass} font-gentiumPlus text-left leading-8 [&_a]:text-brandColor [&_a]:underline-offset-4 hover:[&_a]:underline [&_li]:ml-5 [&_li]:mb-3 [&_li]:text-[1.06rem] [&_ol]:mt-4 [&_ol]:list-decimal [&_ol]:space-y-2 [&_p]:mb-4 [&_p]:text-[1.06rem] [&_p]:leading-8 [&_strong]:font-semibold [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:space-y-2 ${className}`}>
             {parse(text || "")}
         </div>
     )

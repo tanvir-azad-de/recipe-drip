@@ -21,7 +21,7 @@ const TextInput = ({ type, placeholder, label, value, onChange, className = "", 
         <>
             <SmallText className={`font-bold mb-2 ${!label ? "hidden" : ""}`}>{label}</SmallText>
             
-            <div className="w-full border p-2 min-h-14 flex flex-row justify-center items-center bg-white">
+            <div className="w-full min-h-14 rounded-2xl border border-brandColor-100 bg-white px-3 py-2 shadow-sm transition-colors focus-within:border-brandColor focus-within:shadow-card flex flex-row justify-center items-center">
                 {startIcon && <span onClick={onClickStartIcon} className="p-1 pr-2">
                     {startIcon}
                 </span>
@@ -31,7 +31,7 @@ const TextInput = ({ type, placeholder, label, value, onChange, className = "", 
                     placeholder={placeholder}
                     value={value}
                     onChange={onChange}
-                    className={`focus:outline-none  flex-1 ${className} ml-2`}
+                    className={`ml-2 flex-1 bg-transparent text-primary placeholder:text-slate-400 focus:outline-none ${className}`}
                 />
                 {endIcon &&
                     <span onClick={onClickEndIcon} className="p-1">

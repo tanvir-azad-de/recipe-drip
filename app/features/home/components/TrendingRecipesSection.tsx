@@ -21,7 +21,7 @@ const TrendingRecipesSection = async () => {
   }
 
   return (
-    <div className='w-full xl:w-2/3 '>
+    <div className="h-full w-full">
       <Grid
         errorMsg={error}
         type="recipe"

@@ -48,6 +48,9 @@ interface Recipe {
   title: string;
   image: string;
   imageType: string;
+  readyInMinutes?: number;
+  servings?: number;
+  aggregateLikes?: number;
 }
 
 interface Recipes {

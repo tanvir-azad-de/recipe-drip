@@ -1,15 +1,15 @@
 import React from 'react'
 import { HeadingText, RegularTextHTML } from '../../../components/ui/Texts'
 
-interface InstructionsSection{
+interface InstructionsSectionProps {
   instructions: string;
 }
-function InstructionsSection({instructions}:InstructionsSection) {
+function InstructionsSection({instructions}:InstructionsSectionProps) {
   return (
-    <div className="mt-8">
-  <HeadingText>Instructions</HeadingText>
-  <RegularTextHTML text={instructions} />
-</div>
+    <section className="mt-8 rounded-2xl border border-brandColor-100 bg-white px-5 py-5 sm:px-6 sm:py-6">
+      <HeadingText className="mb-4 mt-0 text-[1.7rem] xl:text-[2rem]">Instructions</HeadingText>
+      <RegularTextHTML text={instructions} className="text-slate-700" />
+    </section>
   )
 }
 

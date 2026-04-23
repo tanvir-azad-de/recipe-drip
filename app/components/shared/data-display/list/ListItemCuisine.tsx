@@ -10,9 +10,16 @@ interface ListItemsProps {
 const ListItemCuisine: React.FC<ListItemsProps> = ({ item }) => {
     return (
       <Link href={`recipes/complexSearch?cuisine=${item.cuisineName}`}>
-        <Container key={item.id} className="flex items-center justify-start p-4 mb-2 border border-brandColor-200 group">
-          <ImageIcon iconSrc={`/countries/${item.imageId}.png`} />
-          <RegularText className="ml-2 font-bold">{item.cuisineName} </RegularText>
+          <Container key={item.id} className="group flex items-center justify-start gap-4 border border-transparent p-4 hover:-translate-y-1 hover:border-brandColor-100 hover:shadow-card-hover sm:p-5">
+            <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-2xl bg-primary-light">
+              <ImageIcon iconSrc={`/countries/${item.imageId}.png`} />
+            </div>
+            <div>
+              <div className="mb-1 font-montserrat text-[11px] font-semibold uppercase tracking-[0.2em] text-brandColor">
+                Cuisine
+              </div>
+              <RegularText className="font-bold text-primary group-hover:text-brandColor transition-colors">{item.cuisineName}</RegularText>
+            </div>
         </Container>
       </Link>
     )

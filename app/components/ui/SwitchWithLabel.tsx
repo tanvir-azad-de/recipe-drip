@@ -11,13 +11,13 @@ interface SearchFilterProps {
 const SwitchWithLabel = ({ label, checked, onChange }: SearchFilterProps) => {
 
   return (
-    <div className='w-full flex flex-row items-center justify-center border border-gray-300'>
+    <div className='w-full flex flex-row items-center justify-center rounded-2xl border border-brandColor-100 bg-white px-2'>
       <Switch sx={{
         '& .MuiSwitch-switchBase.Mui-checked': {
-          color: '#783c5c', 
+          color: '#F26522', 
         },
         '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': {
-          backgroundColor: '#783c5c', 
+          backgroundColor: '#F26522', 
         },
       }} 
       checked={checked} 
@@ -26,7 +26,7 @@ const SwitchWithLabel = ({ label, checked, onChange }: SearchFilterProps) => {
           onChange(v)
         }
       }} />
-      <RegularText className='w-full'>{label}</RegularText>
+      <RegularText className='w-full text-primary'>{label}</RegularText>
     </div>
   );
 };

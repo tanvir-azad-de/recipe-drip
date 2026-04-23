@@ -1,10 +1,10 @@
-import Auth from '@/app/features/auth'
+import AuthFeature from '@/app/features/auth'
 import React from 'react'
 
-const page = () => {
+const AuthPage = () => {
   return (
-    <Auth/>
+    <AuthFeature/>
   )
 }
 
-export default page
+export default AuthPage

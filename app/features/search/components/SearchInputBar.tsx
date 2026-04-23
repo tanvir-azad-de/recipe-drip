@@ -14,18 +14,21 @@ function SearchInputBar({ toggleDrawer, setSelectedValues, selectedValues }: Sea
   const theme = useTheme();
   const isLessThanMd = useMediaQuery(theme.breakpoints.down("md"))
   return (
-    <div className='w-full flex flex-col xl:flex-row justify-between items-end xl:items-center'>
+    <div className='w-full'>
         <TextInput
           type="text"
-          placeholder='Search recipe...'
+          placeholder='Search recipes by name, ingredient, or vibe...'
           value={selectedValues.query}
           onChange={e => setSelectedValues(prev => ({ ...prev, query: e.target.value }))}
-          startIcon={isLessThanMd ? <FilterListIcon style={{ color: "gray", cursor: "pointer", }} /> : null}
+          startIcon={isLessThanMd ? <FilterListIcon style={{ color: "#1D3542", cursor: "pointer", }} /> : null}
           onClickStartIcon={toggleDrawer}
-          endIcon={selectedValues.query.length > 0 && <CancelIcon style={{ color: "gray", cursor: "pointer", }} />}
+          endIcon={selectedValues.query.length > 0 && <CancelIcon style={{ color: "#1D3542", cursor: "pointer", }} />}
           onClickEndIcon={() => setSelectedValues(prev => ({ ...prev, query: "" }))}
         />
-      
+
+      <p className='mt-2 font-montserrat text-xs text-slate-500'>
+        Tip: add filters first, then type a keyword for precise results.
+      </p>
     </div>
   )
 }

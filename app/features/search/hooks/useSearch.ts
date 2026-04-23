@@ -14,56 +14,61 @@ export const useSearch = () => {
     const searchParams = useSearchParams()
 
     const [selectedValues, setSelectedValues] = useState<SearchFilterTypes>(defaultSelectedValues);
-    const { data, loading,errorMsg, setData, setLoading } = useRecipes(generateSearchUrl(selectedValues));
+    const { data, loading,errorMsg, setData } = useRecipes(generateSearchUrl(selectedValues));
     const { value: isOpen, toggle: toggleDrawer } = useToggle();
 
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     const debouncedFetch = useCallback(
 
         debounce((selectedValues: SearchFilterTypes) => {
             if (selectedValues.query.length > 0) {
-                setLoading(true);
-                router.push(pathName + "?" + generateSearchUrl(selectedValues))
+                const nextUrl = pathName + "?" + generateSearchUrl(selectedValues);
+                const currentUrl = searchParams.toString().length > 0
+                    ? `${pathName}?${searchParams.toString()}`
+                    : pathName;
+
+                if (nextUrl !== currentUrl) {
+                    router.replace(nextUrl)
+                }
 
             } else {
-                console.log("in the else of line 28")
-                router.push(pathName)
+                const currentUrl = searchParams.toString().length > 0
+                    ? `${pathName}?${searchParams.toString()}`
+                    : pathName;
+
+                if (currentUrl !== pathName) {
+                    router.replace(pathName)
+                }
                 setData([]);
             }
         }, 500),
-        []
+        [router, pathName, searchParams, setData]
     );
 
-    function updateQueryIfAvailable() {
-        for (const key in defaultSelectedValues) {
-            console.log(key, searchParams.get(key), typeof searchParams.get(key))
+    useEffect(() => {
+        const updates: Partial<SearchFilterTypes> = {};
+
+        for (const key of Object.keys(defaultSelectedValues) as Array<keyof SearchFilterTypes>) {
             const element = searchParams.get(key)
-            if (searchParams.get(key)) {
-                console.log("updateQueryifAvailable: ", key, typeof element, element)
-                if (typeof element === "string" && element.length > 0) {
-                    setSelectedValues(prev => ({ ...prev, [key]: element }))
+            if (element) {
+                if (key === "titleMatch") {
+                    updates[key] = element === "true";
+                } else if (key === "maxReadyTime" || key === "minServings" || key === "maxServings") {
+                    updates[key] = Number.parseInt(element, 10);
+                } else {
+                    updates[key] = element;
                 }
-
-                if (key === "titleMatch" && element === "true") {
-                    setSelectedValues(prev => ({ ...prev, [key]: element === "true" }))
-
-                }
-
-                if(key === "maxReadyTime" || key === "minServings" || key === "maxServings"){
-                    setSelectedValues(prev => ({ ...prev, [key]: typeof element === "string" ? parseInt(element) : element }))
-                  }
-
-                
             }
-
         }
 
-    }
-    useEffect(() => {
-        console.log("useSearch called")
-        updateQueryIfAvailable()
+        setSelectedValues(prev => {
+            const next = { ...prev, ...updates };
+            const hasChanges = (Object.keys(next) as Array<keyof SearchFilterTypes>)
+                .some((key) => next[key] !== prev[key]);
 
-
-    }, [])
+            return hasChanges ? next : prev;
+        });
+    }, [searchParams])
 
 
     useEffect(() => {
@@ -71,7 +76,7 @@ export const useSearch = () => {
             debouncedFetch(selectedValues);
         }
 
-    }, [selectedValues, isOpen]);
+    }, [selectedValues, isOpen, debouncedFetch]);
 
     return {
         selectedValues,

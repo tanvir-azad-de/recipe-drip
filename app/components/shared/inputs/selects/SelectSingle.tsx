@@ -11,21 +11,26 @@ interface SelectSingleProps{
     onChange: (value: string) => void;
 }
 export default function SelectSingle({data, label, value, onChange}:SelectSingleProps) {
- 
+  const selectId = React.useId();
+  const labelId = `${selectId}-label`;
 
   return (
 
-    <FormControl sx={{mb:2, width: '100%'}} size="small">
-        <InputLabel id="demo-simple-select-label">{label}</InputLabel>
+    <FormControl sx={{ mb: 2, width: '100%' }} size="small">
+        <InputLabel id={labelId}>{label}</InputLabel>
         <Select
-          labelId="demo-simple-select-label"
-          id="demo-simple-select"
+          labelId={labelId}
+          id={selectId}
           value={value}
           label={label}
-          sx={{borderRadius:0}}
-          onChange={(e:SelectChangeEvent)=>onChange(e.target.value)}
+          sx={{ borderRadius: 2 }}
+          onChange={(e:SelectChangeEvent) => onChange(e.target.value)}
           >
-            {data.map((e)=><MenuItem key={e.key} value={e.key}>{e.label}</MenuItem>)}
+            {data.map((option) => (
+              <MenuItem key={option.key} value={option.key}>
+                {option.label}
+              </MenuItem>
+            ))}
           
         </Select>
       </FormControl>

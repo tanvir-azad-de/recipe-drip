@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 interface IconProps {
     iconSrc: string;
     iconName?: string;

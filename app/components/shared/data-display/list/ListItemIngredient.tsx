@@ -13,13 +13,13 @@ const ListItemIngredient: React.FC<ListItemsProps> = ({ item }) => {
     if(item.id !== -1){
       return (
         <Link href={`/recipes/complexSearch?includeIngredients=${item.nameClean}`}>
-        <Container key={item.id} className="flex items-center justify-start p-2 mb-2 border border-brandColor-200 bg-white">
+          <Container key={item.id} className="flex items-center justify-start p-4 mb-3 group hover:scale-105 gap-3">
           <div className="w-1/12 pl-2">
             <ImageIcon iconSrc={getIngredientsImageSrc(item.image)} iconName={item.image} />
           </div>
           <div className="w-11/12 ml-2">
-            <RegularText className="ml-2 font-bold">{capitalize(item.nameClean)}</RegularText>
-            <RegularText className="ml-2 mt-0">{`${item.amount} ${item.unit}`}</RegularText>
+              <RegularText className="ml-2 font-bold text-primary group-hover:text-brandColor transition-colors">{capitalize(item.nameClean)}</RegularText>
+              <RegularText className="ml-2 mt-0 text-sm text-slate-600">{`${item.amount} ${item.unit}`}</RegularText>
           </div>
         </Container>
       </Link>

@@ -13,7 +13,7 @@ const withDelay = <P extends object>(
       }, delay);
 
       return () => clearTimeout(timer);
-    }, [delay]);
+    }, []);
 
     if (!visible) {
       return null;

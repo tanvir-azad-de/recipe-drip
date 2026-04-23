@@ -3,7 +3,7 @@ const getRecipeImageSrc = (id: number, type:string | undefined): string => {
 };
 
 const getIngredientsImageSrc = (ingredientName:string | undefined): string => {
-    return `${process.env.NEXT_PUBLIC_SPOONACULAR_BASE_URL_ASSETS}/cdn/ingredients_100x100/${ingredientName}`
+    return `${process.env.NEXT_PUBLIC_SPOONACULAR_BASE_URL_ASSETS}/ingredients_100x100/${ingredientName}`
 };
 
 export {

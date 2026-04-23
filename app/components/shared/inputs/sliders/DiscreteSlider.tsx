@@ -21,16 +21,15 @@ const DiscreteSlider: React.FC<DiscreteSliderProps> = ({
   value
 }) => {
   return (
-    <Box sx={{mt: 2, backgroundColor: ""}}>
-      <Typography gutterBottom >{label}</Typography>
+    <Box sx={{ mt: 2 }}>
+      <Typography gutterBottom>{label}</Typography>
       <Slider
         aria-label={label}
-        defaultValue={value}
         valueLabelDisplay="auto"
         step={step}
         marks
         min={min}
-        sx={{color: "#783c5c"}}
+        sx={{ color: "#F26522" }}
         max={max}
         value={value}
         onChange={(_, v) => {

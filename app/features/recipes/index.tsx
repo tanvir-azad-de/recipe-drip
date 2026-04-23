@@ -6,7 +6,7 @@ import { useSearchParams } from 'next/navigation';
 import { useRecipes } from '@/app/hooks/useRecipes';
 import getRecipesUrl from './utils/getRecipesUrl';
 
-const Recipes: React.FC = () => {
+const RecipesFeature: React.FC = () => {
   const searchParams = useSearchParams();
 
   const url = getRecipesUrl(searchParams);
@@ -30,4 +30,4 @@ const Recipes: React.FC = () => {
   );
 };
 
-export default Recipes;
+export default RecipesFeature;

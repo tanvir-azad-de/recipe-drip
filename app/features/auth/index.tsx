@@ -10,7 +10,7 @@ import AuthToggle from "./components/AuthToggle";
 import { HeadingText } from "@/app/components/ui/Texts";
 
 // features/auth/components/auth-page.tsx
-const Auth: React.FC = () => {
+const AuthFeature: React.FC = () => {
     const {
       formState,
       setFormState,
@@ -26,7 +26,7 @@ const Auth: React.FC = () => {
       if (user) {
         router.push("/profile");
       }
-    }, [user]);
+    }, [user, router]);
   
     if (!isMounted) return null;
   
@@ -62,4 +62,4 @@ const Auth: React.FC = () => {
     );
   };
 
-  export default Auth
+  export default AuthFeature

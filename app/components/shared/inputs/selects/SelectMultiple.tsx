@@ -45,7 +45,7 @@ export default function SelectMultiple<T>({
                   }
             }}
             size='small'
-            sx={{borderRadius:0}}
+                        sx={{borderRadius: 2}}
             renderOption={
                 renderOption
                     ? renderOption
@@ -70,7 +70,7 @@ export default function SelectMultiple<T>({
             renderInput={(params) => (
                 <TextField {...params} label={label} placeholder={placeholder} sx={{
                     '& .MuiOutlinedInput-root': {
-                        borderRadius: 0, // Set border radius to 0
+                        borderRadius: 2,
                     },
                 }}/>
             )}

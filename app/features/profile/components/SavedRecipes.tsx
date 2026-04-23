@@ -8,17 +8,19 @@ const SavedRecipes = () => {
   const {recipes, loading, errorMsg} = useSavedRecipes()
 
   return (
-    <div className="w-full xl:w-2/3 pt-4">
-      <Grid
-        errorMsg={errorMsg}
-        type="recipe"
-        loading={loading}
-        headerText="Your Saved Recipes"
-        data={recipes}
-        cssClass={gridClasses.recipes}
-        minDisplayItems={100}
-      />
-    </div>
+    <section className="order-2 w-full xl:order-1">
+      <div className="rounded-[28px] border border-brandColor-100 bg-white/95 p-5 shadow-card sm:p-6 xl:p-8">
+        <Grid
+          errorMsg={errorMsg}
+          type="recipe"
+          loading={loading}
+          headerText="Your Saved Recipes"
+          data={recipes}
+          cssClass={gridClasses.recipes}
+          minDisplayItems={100}
+        />
+      </div>
+    </section>
   );
 };
 

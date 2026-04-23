@@ -16,20 +16,27 @@ interface SearchMainContentProps {
 
 function SearchMainContent({ toggleDrawer, selectedValues, loading, setSelectedValues, data, errorMsg }: SearchMainContentProps) {
   return (
-    <div className="flex flex-col w-full xl:w-3/4 py-4 xl:py-8 xl:p-8 min-h-screen">
-      <HeadingText className='mb-2 xl:mb-6'>Search</HeadingText>
+    <section className="w-full min-w-0 rounded-[28px] border border-brandColor-100 bg-white/95 p-4 shadow-card sm:p-6 xl:min-h-[calc(100vh-7.5rem)] xl:flex-1 xl:p-8">
+      <div className='mb-5 border-b border-brandColor-100 pb-5'>
+        <div className='mb-1 font-montserrat text-xs font-semibold uppercase tracking-[0.24em] text-brandColor'>
+          Search recipes
+        </div>
+        <HeadingText className='mb-2'>Find what you feel like eating</HeadingText>
+      </div>
+
       <SearchInputBar
         toggleDrawer={toggleDrawer}
         selectedValues={selectedValues}
         setSelectedValues={setSelectedValues}
       />
+
       <SearchResults
         loading={loading}
         errorMsg={errorMsg}
         isVisible={selectedValues.query.length > 0}
         data={data}
       />
-    </div>
+    </section>
   )
 }
 

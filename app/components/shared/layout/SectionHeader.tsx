@@ -11,9 +11,14 @@ interface SectionHeaderProps {
 
 const SectionHeader = ({ headerText, setIsExpanded, isExpanded, showExpandButton }: SectionHeaderProps) => {
   return (
-    <div className="justify-between align-middle flex mb-2 items-end">
-      <HeadingText>{capitalize(headerText)}</HeadingText>
-      <Button size="small" onClick={setIsExpanded} className={`${showExpandButton ? "" : "hidden"}`}>
+    <div className="mb-5 flex items-end justify-between gap-4 border-b border-brandColor-100 pb-4">
+      <div>
+        <div className="mb-2 font-montserrat text-[11px] font-semibold uppercase tracking-[0.24em] text-brandColor">
+          Curated collection
+        </div>
+        <HeadingText className="mb-0 leading-none">{capitalize(headerText)}</HeadingText>
+      </div>
+      <Button size="small" onClick={setIsExpanded} className={`${showExpandButton ? "" : "hidden"} rounded-full border border-brandColor-200 px-4 py-2`}>
         {`Show ${isExpanded ? "Less" : "More"}`}
       </Button>
     </div>

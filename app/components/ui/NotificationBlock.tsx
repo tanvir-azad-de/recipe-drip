@@ -7,7 +7,7 @@ interface NotificationBlockProps {
   type: "error" | "info"; // Determines the type of notification
 }
 
-const Notification: React.FC<NotificationBlockProps> = ({ message, type }) => {
+const NotificationMessage: React.FC<NotificationBlockProps> = ({ message, type }) => {
   // Set styles based on notification type
   const styles = {
     error: "bg-red-100 text-center",
@@ -28,7 +28,7 @@ const Notification: React.FC<NotificationBlockProps> = ({ message, type }) => {
   );
 };
 
-const NotificationBlock = withDelay(Notification, 200)
+const NotificationBlock = withDelay(NotificationMessage, 200)
 
 export  {
   NotificationBlock

@@ -12,28 +12,27 @@ const useSavedRecipes = () => {
     const { user } = useAuth();
     const userId = user?.uid
 
-    const fetchSavedRecipes = async () => {
-        try {
-            const recipeIds = await fetchSavedRecipesIds(userId as string);
-            if (recipeIds.length > 0) {
-                const ids = recipeIds.join(',');
-                const response = await fetchBulkRecipes(ids);
-                setRecipes(response);
-                setLoading(false)
-            }else{
-                setLoading(false)
-            }
-        } catch (err) {
-            if (err instanceof Error) {
-                setErrorMsg(err.message);
-              } else {
-                setErrorMsg("Something went wrong");
-              }
-            setLoading(false);
-        }
-    };
-
     useEffect(() => {
+        const fetchSavedRecipes = async () => {
+            try {
+                const recipeIds = await fetchSavedRecipesIds(userId as string);
+                if (recipeIds.length > 0) {
+                    const ids = recipeIds.join(',');
+                    const response = await fetchBulkRecipes(ids);
+                    setRecipes(response);
+                    setLoading(false)
+                }else{
+                    setLoading(false)
+                }
+            } catch (err) {
+                if (err instanceof Error) {
+                    setErrorMsg(err.message);
+                  } else {
+                    setErrorMsg("Something went wrong");
+                  }
+                setLoading(false);
+            }
+        };
         if (userId) {
             fetchSavedRecipes();
         }

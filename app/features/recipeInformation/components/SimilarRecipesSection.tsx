@@ -9,17 +9,19 @@ interface SimilarRecipesSectionProps {
 }
 function SimilarRecipesSection({ similarRecipes, errorMsg, loading }: SimilarRecipesSectionProps) {
   return (
-    <div className="mt-4 w-full xl:w-1/3 xl:mt-1">
-      <Grid
-        errorMsg={errorMsg}
-        type="recipe"
-        loading={loading}
-        headerText="Similar Recipes"
-        data={similarRecipes}
-        cssClass={gridClasses.recipesSmallGrid}
-        minDisplayItems={4}
-      />
-    </div>
+    <aside className="w-full xl:w-[32%] xl:min-w-[320px]">
+      <div className="rounded-[28px] border border-brandColor-100 bg-white p-5 shadow-card xl:sticky xl:top-24 sm:p-6">
+        <Grid
+          errorMsg={errorMsg}
+          type="recipe"
+          loading={loading}
+          headerText="Similar Recipes"
+          data={similarRecipes}
+          cssClass={gridClasses.recipesSmallGrid}
+          minDisplayItems={4}
+        />
+      </div>
+    </aside>
   )
 }
 

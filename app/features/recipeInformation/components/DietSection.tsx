@@ -1,6 +1,5 @@
 import React from 'react'
-import { HeadingText } from '../../../components/ui/Texts'
-import TableContainer from '@/app/components/shared/data-display/table/TableContainer';
+import { RegularText } from '../../../components/ui/Texts'
 import { TableRowKeyValuePair } from '@/app/components/shared/data-display/table/TableRowKeyValuePair';
 
 interface DietSectionProps{
@@ -11,14 +10,12 @@ interface DietSectionProps{
 }
 function DietSection({dairyFree, glutenFree, vegan, vegetarian}:DietSectionProps) {
   return (
-    <div className='pl-0 xl:pl-8 w-full xl:w-1/3 flex flex-col mt-6 xl:mt-2'>
-            <HeadingText className='mb-2'>Is this recipe...</HeadingText>
-            <TableContainer>
+    <div className='w-full xl:w-[35%] rounded-2xl bg-primary-light px-5 py-5 xl:self-start gap-y-2'>
+            <RegularText className='mb-2'>Is this recipe...</RegularText>
               <TableRowKeyValuePair attribute="Dairy-free?" value={dairyFree} />
               <TableRowKeyValuePair attribute="Gluten-free?" value={glutenFree} />
               <TableRowKeyValuePair attribute="Vegan?" value={vegan} />
               <TableRowKeyValuePair attribute="Vegetarian?" value={vegetarian} />
-            </TableContainer>
           </div>
   )
 }

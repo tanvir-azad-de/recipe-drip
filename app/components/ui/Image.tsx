@@ -1,12 +1,14 @@
+/* eslint-disable @next/next/no-img-element */
 import React, { useState } from "react";
 
 interface ImageProps {
   imageSrc: string | undefined;
   className?: string;
   size?: "banner" | "large" | "medium"; // Determine image size type
+  alt?: string;
 }
 
-const Image = ({ imageSrc, className = "", size = "medium" }: ImageProps) => {
+const Image = ({ imageSrc, className = "", size = "medium", alt = "Image" }: ImageProps) => {
   const [isDeadLink, setIsDeadLink] = useState(false);
 
   // Default fallback image when the source is broken or not found
@@ -20,13 +22,13 @@ const Image = ({ imageSrc, className = "", size = "medium" }: ImageProps) => {
   };
 
   if (isDeadLink) {
-    return <img src={fallbackImage} className={imageClassNames[size]} />;
+    return <img src={fallbackImage} className={imageClassNames[size]} alt={alt} />
   }
 
   return (
     <img
       src={imageSrc}
-      alt={imageSrc}
+      alt={alt}
       className={imageClassNames[size]}
       onError={() => setIsDeadLink(true)}
     />

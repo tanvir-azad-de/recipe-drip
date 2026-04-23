@@ -2,7 +2,7 @@
 import React from 'react';
 import ListItemIngredient from './ListItemIngredient';
 import ListItemCuisine from './ListItemCuisine';
-import { HeadingText } from '@/app/components/ui/Texts';
+import SectionHeader from '@/app/components/shared/layout/SectionHeader';
 import { IngredientDetailType } from '@/app/types/domain/recipe/ingredients';
 import { CuisineType } from '@/app/types/domain/recipe/attributes';
 
@@ -26,9 +26,9 @@ const List = ({ headerText, data, type }: ListProps<CuisineType | IngredientDeta
   }
 
   return (
-    <div className='mt-4 xl:mt-0'>
-      <HeadingText className='mb-2'>{headerText}</HeadingText>
-      <ul className="list-none flex flex-col">
+    <div className='mt-0'>
+      <SectionHeader headerText={headerText} />
+      <ul className="list-none flex flex-col gap-3">
         {data.map(renderListItem)}
       </ul>
     </div>

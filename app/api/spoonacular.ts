@@ -24,6 +24,7 @@ export const fetchBulkRecipes = async (arg: string): Promise<RecipeDetails[]> =>
 };
 
 export const fetchRecipes = async (arg: string): Promise<Recipe[]> => {
+  console.log('%capp/api/spoonacular.ts:27 endpoint', 'color: #007acc;', API_KEY);
   try {
     const endpoint = `/recipes/complexSearch?${arg}&apiKey=${API_KEY}&number=20`;
     const res: Recipes = await apiClient<Recipes>(endpoint, 'GET');
